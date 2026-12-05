@@ -1,13 +1,5 @@
 [
   {
-    "filename": "kafe_backup_20261205_143023.db",
-    "timestamp": "20261205_143023",
-    "size": 2732032,
-    "checksum": "f8bd4364e9ae2d37ca5ef802944f5b78939bc3797c0320c5814ac45e32bdf228",
-    "hostname": "MTK",
-    "created_at": "2026-12-05T14:30:23.840541"
-  },
-  {
     "filename": "kafe_backup_20261205_143323.db",
     "timestamp": "20261205_143323",
     "size": 2732032,
