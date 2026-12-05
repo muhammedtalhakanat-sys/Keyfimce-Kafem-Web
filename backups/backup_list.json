@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "filename": "kafe_backup_20261205_153418.db",
+    "timestamp": "20261205_153418",
+    "size": 2752512,
+    "checksum": "fe92603eae3fc73cb0a4a9003b363cfc521f86df3a213ab7ddeca3cc986e54cd",
+    "hostname": "MTK",
+    "created_at": "2026-12-05T15:34:18.461469"
+  }
+]
