@@ -9,5 +9,16 @@
     "format": "keyfimce-kafem-full-backup-v1",
     "included_files": 3,
     "missing_expense_attachment_count": 0
+  },
+  {
+    "filename": "kafe_backup_20261207_152807.kafembackup",
+    "timestamp": "20261207_152807",
+    "size": 464257,
+    "checksum": "9d1fd8538d3af41a29e683372e5cbda256bd5096422a7d3b7bb60720b32b92f3",
+    "hostname": "MTK",
+    "created_at": "2026-12-07T15:28:07.021070",
+    "format": "keyfimce-kafem-full-backup-v1",
+    "included_files": 3,
+    "missing_expense_attachment_count": 0
   }
 ]
