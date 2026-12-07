@@ -1,1 +1,13 @@
-[]
+[
+  {
+    "filename": "kafe_backup_20261207_225422.kafembackup",
+    "timestamp": "20261207_225422",
+    "size": 465124,
+    "checksum": "436ba4be1aa5ea4d0b56e95bc1fb52bafee41fc5cf189595359d3437830094dc",
+    "hostname": "MTK",
+    "created_at": "2026-12-07T22:54:22.153955",
+    "format": "keyfimce-kafem-full-backup-v1",
+    "included_files": 3,
+    "missing_expense_attachment_count": 0
+  }
+]
