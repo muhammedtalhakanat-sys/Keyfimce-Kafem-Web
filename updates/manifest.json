@@ -3,9 +3,9 @@
     "version": "2026.12.09-update.1",
     "version_code": 18,
     "download_url": "https://muhammedtalhakanat-sys.github.io/Keyfimce-Kafem-Web/updates/keyfimce-kafem-desktop.zip",
-    "sha256": "8d4abe672d17183d3a050c89c3c9c1a02215921d310bcad15c1bc440b805af97",
-    "size": 8260389,
-    "release_notes": "telefon programına sürüm güncelleme menüsü getirildi\nbilgisayar programına odeme yontemleri otomatik 1 dk sonra kapanma özelliği getirldi",
+    "sha256": "7e123aa1875b656055b0defc88582522c4b9515ee8b0f5c123ab1023ef3b8bb3",
+    "size": 8262294,
+    "release_notes": "Ödeme yöntemleri 1 dakika sonra otomatik kapanır. Masaüstü ve telefon güncelleme kontrolleri, indirme ve kurulum akışı geliştirildi.",
     "mandatory": false,
     "package_type": "source_zip"
   },
@@ -13,9 +13,9 @@
     "version": "2026.12.09-update.1",
     "version_code": 18,
     "download_url": "https://muhammedtalhakanat-sys.github.io/Keyfimce-Kafem-Web/updates/app-debug.apk",
-    "sha256": "83020441841b72529490429b58411a2b9c2ff4c5d69da33ed41b3e4dfe835f6e",
-    "size": 10590215,
-    "release_notes": "telefon programına sürüm güncelleme menüsü getirildi\nbilgisayar programına odeme yontemleri otomatik 1 dk sonra kapanma özelliği getirldi",
+    "sha256": "1b13bb87022fbdbaf6dc7522beb2f45d8ee168e1512b4b0d33c933c02a4edf9d",
+    "size": 9540581,
+    "release_notes": "Güncelleme kontrolü, indirme ilerlemesi ve APK kurulum menüsü geliştirildi.",
     "mandatory": false,
     "package_type": "apk"
   }
