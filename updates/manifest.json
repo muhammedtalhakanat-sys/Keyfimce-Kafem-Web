@@ -1,21 +1,21 @@
 {
   "desktop": {
-    "version": "2026.08.27-mobile-notes.12",
-    "version_code": 16,
-    "download_url": "",
-    "sha256": "",
-    "size": 0,
-    "release_notes": "",
+    "version": "2026.12.09-update.1",
+    "version_code": 18,
+    "download_url": "https://muhammedtalhakanat-sys.github.io/Keyfimce-Kafem-Web/updates/keyfimce-kafem-desktop.zip",
+    "sha256": "8d4abe672d17183d3a050c89c3c9c1a02215921d310bcad15c1bc440b805af97",
+    "size": 8260389,
+    "release_notes": "telefon programına sürüm güncelleme menüsü getirildi\nbilgisayar programına odeme yontemleri otomatik 1 dk sonra kapanma özelliği getirldi",
     "mandatory": false,
     "package_type": "source_zip"
   },
   "android": {
-    "version": "2026.12.08-in-app-update.1",
-    "version_code": 17,
-    "download_url": "",
-    "sha256": "",
-    "size": 0,
-    "release_notes": "",
+    "version": "2026.12.09-update.1",
+    "version_code": 18,
+    "download_url": "https://muhammedtalhakanat-sys.github.io/Keyfimce-Kafem-Web/updates/app-debug.apk",
+    "sha256": "83020441841b72529490429b58411a2b9c2ff4c5d69da33ed41b3e4dfe835f6e",
+    "size": 10590215,
+    "release_notes": "telefon programına sürüm güncelleme menüsü getirildi\nbilgisayar programına odeme yontemleri otomatik 1 dk sonra kapanma özelliği getirldi",
     "mandatory": false,
     "package_type": "apk"
   }
