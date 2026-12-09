@@ -1,1 +1,22 @@
-{"android": {"version": "2026.12.09-update.3", "version_code": 2}}
+{
+  "android": {
+    "version": "2026.12.09-update.5",
+    "version_code": 24,
+    "download_url": "https://muhammedtalhakanat-sys.github.io/Keyfimce-Kafem-Web/updates/app-release.apk",
+    "sha256": "4647ffcd8a0283e6522eb2ec8677ff0c003da5fcc9664d88ffddbb0ff6cdbc1c",
+    "size": 7866833,
+    "release_notes": "test deneme",
+    "mandatory": false,
+    "package_type": "apk"
+  },
+  "desktop": {
+    "version": "2026.12.09-update.5",
+    "version_code": 20,
+    "download_url": "https://github.com/muhammedtalhakanat-sys/Keyfimce-Kafem-Web/releases/download/desktop-2026.12.09-update.5-v20/keyfimce-kafem-desktop.zip",
+    "sha256": "d4f73cc3ae5faf292b1aa987538736c260028246f7a14abc1b980fbc220390b6",
+    "size": 788146535,
+    "release_notes": "test deneme",
+    "mandatory": false,
+    "package_type": "source_zip"
+  }
+}
