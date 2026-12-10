@@ -1,21 +1,21 @@
 {
   "android": {
-    "version": "2026.12.09-update.6",
-    "version_code": 25,
+    "version": "2026.12.10-update.1",
+    "version_code": 26,
     "download_url": "https://muhammedtalhakanat-sys.github.io/Keyfimce-Kafem-Web/updates/app-release.apk",
-    "sha256": "58ee602a5298010423f7d3fc923c7bf8020d0716ba4d2ab2d6356c42b165ab01",
-    "size": 7866833,
-    "release_notes": "test deneme",
+    "sha256": "07b87ca57d9c915422c788cfe5e2594e2fe048c4b8a8edcab39dabf286d175f6",
+    "size": 8558327,
+    "release_notes": "bilgisayar programına uzak bağlantı eşleştirme sistemine karekod ile eşleştirme \nuzak bağlantı çağrı ayarlarına girişte şifre ile giriş yapma \nödeme yöntemleri açıkiken 30 sn sonra kapnma özelliği geldi \ntelefon programına kare kod okutup hızlı uzak bağlantı ayarı getirildi \nve lan haberleşme öncellikli bilgisayar programına haberleşme mümkün değilse uzak bağlantı kullanacak şekilde ayarlama yapıldı",
     "mandatory": false,
     "package_type": "apk"
   },
   "desktop": {
-    "version": "2026.12.09-update.6",
-    "version_code": 21,
-    "download_url": "https://github.com/muhammedtalhakanat-sys/Keyfimce-Kafem-Web/releases/download/desktop-2026.12.09-update.6-v21/keyfimce-kafem-desktop.zip",
-    "sha256": "c5f537cc32a61ce1a691944a29f950bea37c80110e703288dd8518c12556c554",
-    "size": 8285771,
-    "release_notes": "test deneme",
+    "version": "2026.12.10-update.1",
+    "version_code": 22,
+    "download_url": "https://github.com/muhammedtalhakanat-sys/Keyfimce-Kafem-Web/releases/download/desktop-2026.12.10-update.1-v22/keyfimce-kafem-desktop.zip",
+    "sha256": "ec5797e8ddfcbf19b4c85c542563cd0e9534c9cf5759c25572d5ef63e1f33ac4",
+    "size": 8290732,
+    "release_notes": "bilgisayar programına uzak bağlantı eşleştirme sistemine karekod ile eşleştirme \nuzak bağlantı çağrı ayarlarına girişte şifre ile giriş yapma \nödeme yöntemleri açıkiken 30 sn sonra kapnma özelliği geldi \ntelefon programına kare kod okutup hızlı uzak bağlantı ayarı getirildi \nve lan haberleşme öncellikli bilgisayar programına haberleşme mümkün değilse uzak bağlantı kullanacak şekilde ayarlama yapıldı",
     "mandatory": false,
     "package_type": "source_zip"
   }
