@@ -1,21 +1,21 @@
 {
   "android": {
-    "version": "2026.12.10-update.1",
-    "version_code": 26,
+    "version": "2026.12.10-update.3",
+    "version_code": 27,
     "download_url": "https://muhammedtalhakanat-sys.github.io/Keyfimce-Kafem-Web/updates/app-release.apk",
-    "sha256": "07b87ca57d9c915422c788cfe5e2594e2fe048c4b8a8edcab39dabf286d175f6",
-    "size": 8558327,
-    "release_notes": "bilgisayar programına uzak bağlantı eşleştirme sistemine karekod ile eşleştirme \nuzak bağlantı çağrı ayarlarına girişte şifre ile giriş yapma \nödeme yöntemleri açıkiken 30 sn sonra kapnma özelliği geldi \ntelefon programına kare kod okutup hızlı uzak bağlantı ayarı getirildi \nve lan haberleşme öncellikli bilgisayar programına haberleşme mümkün değilse uzak bağlantı kullanacak şekilde ayarlama yapıldı",
+    "sha256": "dddfa6e87430bd128a83706ea6b3c9b9593e82f39f44e85c0cda549686a93bcb",
+    "size": 8559979,
+    "release_notes": "yayınlama hataları giderildi ve uygulama yenilikleri",
     "mandatory": false,
     "package_type": "apk"
   },
   "desktop": {
-    "version": "2026.12.10-update.2",
-    "version_code": 23,
-    "download_url": "https://github.com/muhammedtalhakanat-sys/Keyfimce-Kafem-Web/releases/download/desktop-2026.12.10-update.2-v23/keyfimce-kafem-desktop.zip",
-    "sha256": "05090d3a5f89fc2f30184ca30406a752f173bea0b56fe91342536a20a60e1b09",
-    "size": 8291467,
-    "release_notes": "güncelleme hatası giderildi",
+    "version": "2026.12.10-update.3",
+    "version_code": 24,
+    "download_url": "https://github.com/muhammedtalhakanat-sys/Keyfimce-Kafem-Web/releases/download/desktop-2026.12.10-update.3-v24/keyfimce-kafem-desktop.zip",
+    "sha256": "d32198734302ecc6b604407a708bf2bcc31df1d41f126cf9be76e87ad97dd0c0",
+    "size": 8296074,
+    "release_notes": "yayınlama hataları giderildi ve uygulama yenilikleri",
     "mandatory": false,
     "package_type": "source_zip"
   }
