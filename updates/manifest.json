@@ -1,21 +1,21 @@
 {
   "android": {
-    "version": "2026.12.10-update.3",
-    "version_code": 27,
+    "version": "2026.12.12-update.1",
+    "version_code": 29,
     "download_url": "https://muhammedtalhakanat-sys.github.io/Keyfimce-Kafem-Web/updates/app-release.apk",
-    "sha256": "dddfa6e87430bd128a83706ea6b3c9b9593e82f39f44e85c0cda549686a93bcb",
-    "size": 8559979,
-    "release_notes": "yayınlama hataları giderildi ve uygulama yenilikleri",
+    "sha256": "91150f332c33bd55720a6001cf4c5827d19a38ac9265edea6fe5a1a7d1d61181",
+    "size": 8560187,
+    "release_notes": "hatalar giderildi relay değişti",
     "mandatory": false,
     "package_type": "apk"
   },
   "desktop": {
-    "version": "2026.12.11-update.2",
-    "version_code": 29,
-    "download_url": "https://github.com/muhammedtalhakanat-sys/Keyfimce-Kafem-Web/releases/download/desktop-2026.12.11-update.2-v29/keyfimce-kafem-windows.exe",
-    "sha256": "fb5488471aace5e1da52fe3ac65f2063fffe483d0a7fdc00b23f8f493e232ceb",
-    "size": 59609214,
-    "release_notes": "deneme yayını",
+    "version": "2026.12.12-update.1",
+    "version_code": 31,
+    "download_url": "https://github.com/muhammedtalhakanat-sys/Keyfimce-Kafem-Web/releases/download/desktop-2026.12.12-update.1-v31/keyfimce-kafem-windows.exe",
+    "sha256": "7c1f2cd6a4283a77938e7330433279f514b85d12319640217a9c1ed2eafc04ed",
+    "size": 59618537,
+    "release_notes": "hatalar giderildi relay değişti",
     "mandatory": false,
     "package_type": "windows_executable"
   }
