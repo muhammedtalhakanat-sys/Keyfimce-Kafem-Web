@@ -6,15 +6,26 @@
     // ══════════════════════════════════════════════════════════════
     // ── AÇILIŞ ANİMASYONU ──
     // ══════════════════════════════════════════════════════════════
-    window.addEventListener('load', () => {
+    (() => {
         const ws = document.getElementById('welcomeScreen');
-        window.setTimeout(() => {
-            if (!ws) return;
+        if (!ws) return;
+        let welcomeAlreadyShown = false;
+        try {
+            welcomeAlreadyShown = sessionStorage.getItem('kfm_welcome_seen_v1') === '1';
+            sessionStorage.setItem('kfm_welcome_seen_v1', '1');
+        } catch (_) {}
+        const hideWelcome = () => {
             ws.style.opacity = '0';
             ws.style.visibility = 'hidden';
             ws.setAttribute('aria-hidden', 'true');
-        }, 3200);
-    });
+        };
+        if (welcomeAlreadyShown) {
+            // Don't put returning visitors back on the intro after a browser reload.
+            hideWelcome();
+            return;
+        }
+        window.addEventListener('load', () => window.setTimeout(hideWelcome, 3200), { once: true });
+    })();
 
     // ══════════════════════════════════════════════════════════════
     // ── ÇEVİRİ SİSTEMİ (TR / EN) ──
@@ -692,6 +703,67 @@
         document.getElementById('mainHeader').style.backgroundImage = `url('${headerBgUrl}')`;
     }
 
+    const KFM_BROWSE_STATE_KEY = 'kfm_customer_browse_state_v1';
+    let kfmPendingBrowseRestore = null;
+    let kfmBrowseStateSaveTimer = 0;
+
+    function kfmBrowseStateOku() {
+        try {
+            const state = JSON.parse(sessionStorage.getItem(KFM_BROWSE_STATE_KEY) || 'null');
+            if (!state || typeof state !== 'object' || Array.isArray(state)) return null;
+            return {
+                category: String(state.category || 'cat-all'),
+                search: String(state.search || '').slice(0, 160),
+                scrollY: Math.max(0, Math.min(1000000, Number(state.scrollY) || 0)),
+            };
+        } catch (_) {
+            return null;
+        }
+    }
+
+    function kfmBrowseStateKaydet() {
+        try {
+            const input = document.getElementById('searchInput');
+            sessionStorage.setItem(KFM_BROWSE_STATE_KEY, JSON.stringify({
+                category: typeof aktifKat === 'string' ? aktifKat : 'cat-all',
+                search: String(input?.value || '').slice(0, 160),
+                scrollY: Math.max(0, Math.round(window.scrollY || 0)),
+            }));
+        } catch (_) {}
+    }
+
+    function kfmBrowseStateUygula() {
+        const state = kfmBrowseStateOku();
+        if (!state) return;
+        aktifKat = state.category === 'cat-all' || menuData?.[state.category] ? state.category : 'cat-all';
+        const input = document.getElementById('searchInput');
+        if (input) input.value = state.search;
+        kfmPendingBrowseRestore = state.scrollY > 0 ? state.scrollY : null;
+    }
+
+    function kfmBrowseKonumunuGeriYukle() {
+        if (kfmPendingBrowseRestore === null) return;
+        const y = kfmPendingBrowseRestore;
+        kfmPendingBrowseRestore = null;
+        requestAnimationFrame(() => window.scrollTo(0, y));
+    }
+
+    function kfmBrowseGeriYuklemeyiIptalEt() {
+        kfmPendingBrowseRestore = null;
+    }
+
+    window.addEventListener('scroll', () => {
+        window.clearTimeout(kfmBrowseStateSaveTimer);
+        kfmBrowseStateSaveTimer = window.setTimeout(kfmBrowseStateKaydet, 180);
+    }, { passive: true });
+    window.addEventListener('pagehide', kfmBrowseStateKaydet);
+    document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') kfmBrowseStateKaydet();
+    });
+    ['wheel', 'touchstart', 'pointerdown'].forEach(eventName => {
+        window.addEventListener(eventName, kfmBrowseGeriYuklemeyiIptalEt, { once: true, passive: true });
+    });
+
     let aktifKat = "cat-all";
     let aktifDetayIndex = null;
     let secilenPuan = 5;
@@ -788,7 +860,10 @@
     let _aramaTimer = null;
     function debounceArama() {
         clearTimeout(_aramaTimer);
-        _aramaTimer = setTimeout(() => renderProducts(), 300);
+        _aramaTimer = setTimeout(() => {
+            renderProducts();
+            kfmBrowseStateKaydet();
+        }, 300);
     }
 
     // ══════════════════════════════════════════════════════════════
@@ -1646,6 +1721,7 @@
         setCategoryAtmosphere(k);
         setNavActive(k);
         renderProducts();
+        kfmBrowseStateKaydet();
         // Kategori seçimi ürünleri yeniler; sayfanın konumu kesinlikle değiştirilmez.
     }
 
@@ -1888,6 +1964,7 @@
         if (!input) return;
         input.value = '';
         renderProducts();
+        kfmBrowseStateKaydet();
         input.focus({ preventScroll: true });
     }
 
@@ -2246,6 +2323,7 @@ function apUrunDosyaSecildi(event, catKey, id) {
             const title = arama ? (aktifDil === 'en' ? 'No matching products' : 'Eşleşen ürün bulunamadı') : t('no_product');
             const detail = arama ? (aktifDil === 'en' ? 'Try another product, category or description.' : 'Başka bir ürün adı, kategori veya açıklama deneyin.') : (aktifDil === 'en' ? 'There are no visible products in this category.' : 'Bu kategoride gösterilecek ürün bulunmuyor.');
             grid.innerHTML = `<div class="search-empty"><i class="fa-solid fa-mug-hot"></i><strong>${escapeHtml(title)}</strong><span>${escapeHtml(detail)}</span>${arama ? `<button type="button" onclick="aramaTemizle()">${aktifDil === 'en' ? 'Clear search' : 'Aramayı temizle'}</button>` : ''}</div>`;
+            kfmBrowseKonumunuGeriYukle();
             return;
         }
 
@@ -2365,6 +2443,7 @@ function apUrunDosyaSecildi(event, catKey, id) {
                 appendEndCard();
                 finishCardDecorations();
                 window.__refreshScrollSyncNav?.();
+                kfmBrowseKonumunuGeriYukle();
             }
         };
         renderStep();
@@ -4245,6 +4324,7 @@ function apUrunDosyaSecildi(event, catKey, id) {
         }
 
         // Arayüzü güncelle
+        kfmBrowseStateUygula();
         headerBgUygula();
         buildNav();
         renderProducts();
