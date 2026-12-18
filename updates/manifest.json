@@ -10,13 +10,13 @@
     "package_type": "apk"
   },
   "desktop": {
-    "version": "2026.12.18-update.1",
-    "version_code": 34,
-    "download_url": "https://github.com/muhammedtalhakanat-sys/Keyfimce-Kafem-Web/releases/download/desktop-2026.12.18-update.1-v34/keyfimce-kafem-desktop.zip",
-    "sha256": "43f22936781340ce44dbc5f7e7044ccdc3bfd6c6ab63171c926b871644576162",
-    "size": 8327591,
-    "release_notes": "",
+    "version": "2026.12.18-update.2",
+    "version_code": 35,
+    "download_url": "https://github.com/muhammedtalhakanat-sys/Keyfimce-Kafem-Web/releases/download/desktop-2026.12.18-update.2-v35/keyfimce-kafem-windows.exe",
+    "sha256": "66a422b1f29f1fe4fae8d81d9753334916ec6d406f0a99f0760daf68cf44150c",
+    "size": 59641330,
+    "release_notes": "yeni büyük güncelleme ve hata gidermeleri",
     "mandatory": false,
-    "package_type": "source_zip"
+    "package_type": "windows_executable"
   }
 }
