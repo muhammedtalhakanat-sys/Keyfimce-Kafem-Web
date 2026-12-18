@@ -1,11 +1,11 @@
 {
   "android": {
-    "version": "2026.12.12-update.1",
-    "version_code": 29,
+    "version": "2026.12.18-update.2",
+    "version_code": 30,
     "download_url": "https://muhammedtalhakanat-sys.github.io/Keyfimce-Kafem-Web/updates/app-release.apk",
-    "sha256": "91150f332c33bd55720a6001cf4c5827d19a38ac9265edea6fe5a1a7d1d61181",
-    "size": 8560187,
-    "release_notes": "hatalar giderildi relay değişti",
+    "sha256": "63cb885c5a22497495f787a82bf6889bab959a6262e3583a43b0a44c8d775e01",
+    "size": 8562823,
+    "release_notes": "yeni büyük güncelleme ve hata gidermeleri",
     "mandatory": false,
     "package_type": "apk"
   },
