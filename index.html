@@ -8534,36 +8534,74 @@ function apUrunDosyaSecildi(event, catKey, id) {
     // Genel relay adresi gizli değildir; yapılandırma alınamasa da aynı canlı Worker'a hızla geri dönülür.
     const KFM_WAITER_RELAY_FALLBACK_URL = 'https://keyfimce-relay.muhammedtalhakanat-d30.workers.dev';
     const KFM_WAITER_RELAY_CONFIG_TIMEOUT_MS = 3000;
+    const KFM_LOCAL_API_DEFAULT_URL = 'http://keyfimce-kafem.local:8765';
+    const KFM_LOCAL_API_TIMEOUT_MS = 1400;
+    const KFM_MAX_REQUEST_BODY_NOTE = 1000;
     const KFM_WAITER_MAX_ATTEMPTS = 3;
     const KFM_WAITER_TIMEOUT_MS = 8500;
     let kfmWaiterRelayUrlPromise = null;
+    let kfmNetworkConfigPromise = null;
 
     async function getWaiterRelayUrl() {
         if (kfmWaiterRelayUrlPromise) return kfmWaiterRelayUrlPromise;
         const controller = new AbortController();
         const timeoutId = window.setTimeout(() => controller.abort(), KFM_WAITER_RELAY_CONFIG_TIMEOUT_MS);
-        kfmWaiterRelayUrlPromise = fetch(`${KFM_WAITER_RELAY_CONFIG}?v=${Date.now()}`, {
-            cache: 'no-store',
-            signal: controller.signal,
-        })
-            .then(response => {
-                if (!response.ok) throw new Error('Relay yapılandırması alınamadı.');
-                return response.json();
-            })
+        kfmWaiterRelayUrlPromise = fetch(`${KFM_WAITER_RELAY_CONFIG}?v=${Date.now()}`, { cache: 'no-store', signal: controller.signal })
+            .then(response => { if (!response.ok) throw new Error('Relay yapılandırması alınamadı.'); return response.json(); })
             .then(config => {
                 const relayUrl = String(config?.relay_url || '').trim().replace(/\/+$/, '');
                 if (!/^https:\/\//i.test(relayUrl)) throw new Error('Garson çağrı servisi henüz yapılandırılmadı.');
                 return relayUrl;
             })
-            .catch(error => {
-                kfmWaiterRelayUrlPromise = null;
-                console.warn('Relay yapılandırması alınamadı; canlı güvenli relay adresi kullanılacak.', error);
-                return KFM_WAITER_RELAY_FALLBACK_URL;
-            })
-            .finally(() => {
-                window.clearTimeout(timeoutId);
-            });
+            .catch(error => { kfmWaiterRelayUrlPromise = null; console.warn('Relay yapılandırması alınamadı; canlı relay kullanılacak.', error); return KFM_WAITER_RELAY_FALLBACK_URL; })
+            .finally(() => window.clearTimeout(timeoutId));
         return kfmWaiterRelayUrlPromise;
+    }
+
+    function kfmLocalApiUrl(config = {}) {
+        const configured = String(config?.local_api_url || '').trim().replace(/\/+$/, '');
+        if (configured) return configured;
+        const host = String(window.location.hostname || '').toLowerCase();
+        if (host === 'localhost' || host === '127.0.0.1' || host.endsWith('.local')) return `${window.location.protocol}//${window.location.host}`;
+        return KFM_LOCAL_API_DEFAULT_URL;
+    }
+
+    async function kfmNetworkCandidates() {
+        if (kfmNetworkConfigPromise) return kfmNetworkConfigPromise;
+        kfmNetworkConfigPromise = getWaiterRelayUrl().then(async relayUrl => {
+            let config = {};
+            try { const response = await fetch(`${KFM_WAITER_RELAY_CONFIG}?v=${Date.now()}`, { cache: 'no-store' }); if (response.ok) config = await response.json(); } catch (_) {}
+            return { local: kfmLocalApiUrl(config), relay: relayUrl };
+        });
+        return kfmNetworkConfigPromise;
+    }
+
+    function kfmLocalOrderPayload(payload) {
+        return { masa_no: payload.masa_no, notlar: String(payload.not || '').slice(0, KFM_MAX_REQUEST_BODY_NOTE), kaynak: 'web-local', request_id: payload.request_id, detaylar: (payload.items || []).map(item => ({ urun_adi: item.urun_adi, miktar: item.miktar, birim_fiyat: item.birim_fiyat, ara_toplam: Number(item.miktar || 0) * Number(item.birim_fiyat || 0) })) };
+    }
+
+    async function kfmLocalFirstPost(network, endpoint, payload) {
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), KFM_LOCAL_API_TIMEOUT_MS);
+        try {
+            const localEndpoint = endpoint === '/api/orders' ? '/api/table-orders' : endpoint;
+            const body = endpoint === '/api/orders' ? kfmLocalOrderPayload(payload) : payload;
+            const response = await fetch(`${network.local}${localEndpoint}`, { method: 'POST', mode: 'cors', credentials: 'omit', cache: 'no-store', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: JSON.stringify(body), signal: controller.signal });
+            if (response.ok) {
+                const data = await response.json().catch(() => ({}));
+                return { response, data: endpoint === '/api/orders' ? { ...data, ok: true, local: true } : { ...data, ok: true, local: true } };
+            }
+            throw new Error(`Yerel API HTTP ${response.status}`);
+        } finally { window.clearTimeout(timeoutId); }
+    }
+
+    async function kfmNetworkPost(endpoint, payload) {
+        const network = await kfmNetworkCandidates();
+        try { return await kfmLocalFirstPost(network, endpoint, payload); }
+        catch (localError) { console.info('Yerel Wi‑Fi API kullanılamadı; Cloudflare relay deneniyor.', localError); }
+        const response = endpoint === '/api/orders' ? await kfmOrderPost(network.relay, payload) : await kfmWaiterCallPost(network.relay, payload);
+        const data = await response.json().catch(() => ({}));
+        return { response, data };
     }
 
     function kfmWaiterDelay(milliseconds) {
@@ -9346,9 +9384,7 @@ function apUrunDosyaSecildi(event, catKey, id) {
 		        }
 		        kfmOrderStatusGuncelle(t('order_status_loading'), 'loading');
 		        try {
-	            const relayUrl = await getWaiterRelayUrl();
-	            const response = await kfmOrderPost(relayUrl, payload);
-	            const data = await response.json().catch(() => ({}));
+	            const { response, data } = await kfmNetworkPost('/api/orders', payload);
 	            if (!response.ok || !data.ok) throw new Error(data.error || 'Sipariş gönderilemedi.');
 			kfmOrderTrackingKaydet({ kod: data.takip?.kod, masa: masaNo });
 			kfmOrderTrackingPaneliniTazeleGuvenli();
@@ -9422,39 +9458,26 @@ function apUrunDosyaSecildi(event, catKey, id) {
 	        }
 	    }
 
-	    async function garsonCagir(testMode = false, callDetails = null) {
-	        const promptLabel = testMode
-	            ? (aktifDil === 'en' ? 'Test table number:' : 'Test için masa numarası:')
-	            : (aktifDil === 'en' ? 'Please enter your table number:' : 'Lütfen masa numaranızı girin:');
-	        const masaNo = String(callDetails?.masaNo ?? prompt(promptLabel) ?? '').trim();
-	        const note = String(callDetails?.note ?? '').trim();
-	        const callType = String(callDetails?.callType ?? 'genel').trim();
-	        if (!masaNo) return false;
-
-	        try {
-            const relayUrl = await getWaiterRelayUrl();
-            const response = await kfmWaiterCallPost(relayUrl, {
-                masa_no: masaNo,
-	                cagri_turu: testMode ? 'genel' : callType,
-                ...(note ? { not: note } : {}),
-                request_id: kfmWaiterRequestId(),
-            });
-	            const data = await response.json().catch(() => ({}));
-	            if (!response.ok || !data.ok) throw new Error(data.error || 'Garson çağrısı gönderilemedi.');
-
-	            toast(testMode ? (aktifDil === 'en' ? 'Waiter test request sent.' : 'Garson çağırma test isteği gönderildi.') : t('waiter_sent'));
-	            console.log('Garson çağrısı relay üzerinden oluşturuldu:', data.call?.id);
-	            return true;
-	        } catch (error) {
-	            console.error('Garson çağrısı relay hatası:', error);
+    async function garsonCagir(testMode = false, callDetails = null) {
+        const promptLabel = testMode ? (aktifDil === 'en' ? 'Test table number:' : 'Test için masa numarası:') : (aktifDil === 'en' ? 'Please enter your table number:' : 'Lütfen masa numaranızı girin:');
+        const masaNo = String(callDetails?.masaNo ?? prompt(promptLabel) ?? '').trim();
+        const note = String(callDetails?.note ?? '').trim();
+        const callType = String(callDetails?.callType ?? 'genel').trim();
+        if (!masaNo) return false;
+        try {
+            const { response, data } = await kfmNetworkPost('/api/waiter-call', { masa_no: masaNo, cagri_turu: testMode ? 'genel' : callType, ...(note ? { not: note } : {}), request_id: kfmWaiterRequestId() });
+            if (!response.ok || !data.ok) throw new Error(data.error || 'Garson çağrısı gönderilemedi.');
+            toast(testMode ? (aktifDil === 'en' ? 'Waiter test request sent.' : 'Garson çağırma test isteği gönderildi.') : t('waiter_sent'));
+            console.log(data.local ? 'Garson çağrısı yerel Wi‑Fi API üzerinden oluşturuldu.' : 'Garson çağrısı Cloudflare relay üzerinden oluşturuldu.');
+            return true;
+        } catch (error) {
+            console.error('Garson çağrısı gönderim hatası:', error);
             const networkError = /networkerror|failed to fetch|abort/i.test(String(error?.message || ''));
-            const fallbackMessage = aktifDil === 'en'
-                ? 'The waiter service could not be reached. Please turn off VPN/proxy or ad-blocking temporarily, then try again.'
-                : 'Garson çağrı servisine ulaşılamadı. VPN/proxy veya reklam engelleme açıksa kapatıp tekrar deneyin.';
+            const fallbackMessage = aktifDil === 'en' ? 'The waiter service could not be reached. Please turn off VPN/proxy or ad-blocking temporarily, then try again.' : 'Garson çağrı servisine ulaşılamadı. VPN/proxy veya reklam engelleme açıksa kapatıp tekrar deneyin.';
             toast('⚠️ ' + (networkError ? fallbackMessage : (error?.message || (aktifDil === 'en' ? 'Waiter service is temporarily unavailable. Please try again.' : 'Garson çağrı servisine şu anda ulaşılamıyor. Lütfen tekrar deneyin.'))));
             return false;
-	        }
-	    }
+        }
+    }
 
     function yorumlariSil() {
         const onay = aktifDil === 'en' ? 'All reviews will be deleted. Are you sure?' : 'Tüm yorumlar silinecek. Emin misiniz?';
