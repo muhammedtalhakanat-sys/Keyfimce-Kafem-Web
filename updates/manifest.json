@@ -10,12 +10,12 @@
     "package_type": "apk"
   },
   "desktop": {
-    "version": "2026.12.27-update.1",
-    "version_code": 45,
-    "download_url": "https://github.com/muhammedtalhakanat-sys/Keyfimce-Kafem-Web/releases/download/desktop-2026.12.27-update.1-v45/keyfimce-kafem-windows.exe",
-    "sha256": "beb994ace070b2786f97f77856872b66f4655f5e6da9b18cc8e4fa4e314cf00d",
-    "size": 59681317,
-    "release_notes": "odeme sistemi onay penceleri",
+    "version": "2026.12.27-update.2",
+    "version_code": 46,
+    "download_url": "https://github.com/muhammedtalhakanat-sys/Keyfimce-Kafem-Web/releases/download/desktop-2026.12.27-update.2-v46/keyfimce-kafem-windows.exe",
+    "sha256": "cd8dea7959dcb44cf669a7d3b0fa168e7f178744cda441ce6fb8ecc165c18042",
+    "size": 59680420,
+    "release_notes": "masa siparişi ekleme geliştrilşdi",
     "mandatory": false,
     "package_type": "windows_executable"
   }
